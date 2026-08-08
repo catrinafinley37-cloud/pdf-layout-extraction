@@ -23,19 +23,23 @@ This wasn't a one-pass design — several edge cases only surfaced during valida
 > *The diagram below is a constructed reference — built to illustrate two specific layout challenges encountered during development, not a reproduction of the actual source document or its content. All text shown is placeholder.*
 
 ![Illustrative diagram of layout edge cases and their resolution](images/edge-case-mockup.png)
+
 *Reference diagram illustrating two edge cases handled during iterative development: entries spanning a page break, and inline text rendered at a different font size than surrounding content. Both required structural detection rules beyond the initial x0/Δy logic — refined over several validation passes, not solved in the first implementation.*
 
 ## Result
 
 ![Total vocabulary entries extracted](images/total-entries.png)
+
 *Final entry count after a full pipeline run across all 46 pages.*
 
 580 structured entries extracted, each with complete chapter and section context, one row per entry — ready for direct use in sorting, filtering, or downstream analysis.
 
 ![Δy threshold validation](images/delta-y-validation.png)
+
 *Empirical validation of the vertical spacing threshold: wrapped text (~17px) and new entries (≥30px) separate cleanly across the full document, confirming the threshold rather than assuming it.*
 
 ![Entries by chapter](images/audit-counts-by-chapter.png)
+
 *Structural audit confirming extracted entries map cleanly and completely to the document's real chapter boundaries — a check against silent data loss, not just a raw count.*
 
 ## Data & Licensing Note
